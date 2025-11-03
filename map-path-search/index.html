@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>地图路径查找系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>地图路径查找系统</h1>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="controls">
+                <div class="control-group">
+                    <label for="algorithm">选择算法:</label>
+                    <select id="algorithm">
+                        <option value="bfs">BFS (广度优先搜索)</option>
+                        <option value="dfs">DFS (深度优先搜索)</option>
+                        <option value="dijkstra">Dijkstra (迪杰斯特拉)</option>
+                        <option value="a_star" selected>A* (A星算法)</option>
+                        <option value="bidirectional_bfs">双向BFS</option>
+                        <option value="jump_point_search">Jump Point Search</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label for="grid-size">网格大小:</label>
+                    <select id="grid-size">
+                        <option value="50">50x50</option>
+                        <option value="75">75x75</option>
+                        <option value="100" selected>100x100</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <button id="start-btn">开始搜索</button>
+                    <button id="clear-btn">清除地图</button>
+                    <button id="reset-btn">重置</button>
+                    <button id="export-gif">导出GIF</button>
+                </div>
+                
+                <div class="control-group">
+                    <label>绘制模式:</label>
+                    <div class="radio-group">
+                        <input type="radio" id="draw-start" name="draw-mode" value="start" checked>
+                        <label for="draw-start">起点</label>
+                        
+                        <input type="radio" id="draw-end" name="draw-mode" value="end">
+                        <label for="draw-end">终点</label>
+                        
+                        <input type="radio" id="draw-wall" name="draw-mode" value="wall">
+                        <label for="draw-wall">障碍物</label>
+                        
+                        <input type="radio" id="erase" name="draw-mode" value="erase">
+                        <label for="erase">清除</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="canvas-container">
+                <canvas id="grid-canvas"></canvas>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <label>已访问节点:</label>
+                    <span id="visited-count">0</span>
+                </div>
+                <div class="stat-item">
+                    <label>路径长度:</label>
+                    <span id="path-length">0</span>
+                </div>
+                <div class="stat-item">
+                    <label>搜索耗时:</label>
+                    <span id="time-taken">0ms</span>
+                </div>
+                <div class="stat-item">
+                    <label>状态:</label>
+                    <span id="status">就绪</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 地图路径查找系统</p>
+    </footer>
+
+    <!-- 第三方库 -->
+    <script src="https://cdn.jsdelivr.net/npm/priorityqueuejs@1.0.0/priorityqueue.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.min.js"></script>
+    
+    <!-- 自定义脚本 -->
+    <script src="js/utils/grid.js"></script>
+    <script src="js/utils/animation.js"></script>
+    <script src="js/utils/gif_exporter.js"></script>
+    <script src="js/algorithms/bfs.js"></script>
+    <script src="js/algorithms/dfs.js"></script>
+    <script src="js/algorithms/dijkstra.js"></script>
+    <script src="js/algorithms/a_star.js"></script>
+    <script src="js/algorithms/bidirectional_bfs.js"></script>
+    <script src="js/algorithms/jump_point_search.js"></script>
+    <script src="js/ui/controls.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
