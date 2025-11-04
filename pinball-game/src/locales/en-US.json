@@ -1,0 +1,32 @@
+{
+  "game": {
+    "start": "Start Game",
+    "pause": "Pause",
+    "resume": "Resume",
+    "restart": "Restart",
+    "nextLevel": "Next Level",
+    "gameOver": "Game Over",
+    "levelComplete": "Level Complete",
+    "finalScore": "Final Score",
+    "score": "Score"
+  },
+  "settings": {
+    "title": "Game Settings",
+    "volume": "Volume",
+    "difficulty": "Difficulty",
+    "selectDifficulty": "Select Difficulty",
+    "showParticles": "Show Particles",
+    "show3DBackground": "Show 3D Background"
+  },
+  "stats": {
+    "title": "Game Statistics",
+    "leaderboard": "Leaderboard",
+    "gameStats": "Game Stats",
+    "recentScores": "Recent Scores"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close"
+  }
+}
